@@ -23,3 +23,7 @@ def inverse(v: float, w: float, wheel_base: float) -> tuple[float, float]:
     v_left = v - w * wheel_base / 2.0
     v_right = v + w * wheel_base / 2.0
     return v_left, v_right
+
+def saturate(value: float, min_value: float, max_value: float) -> float:
+    """Batasi nilai agar berada dalam rentang minimum dan maksimum."""
+    return min(max(value, min_value), max_value)

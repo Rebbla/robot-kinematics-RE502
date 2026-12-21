@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from diffdrive.kinematics import forward, integrate_pose, inverse
+from diffdrive.kinematics import forward, integrate_pose, inverse, saturate
 
 L = 0.30  # jarak antar-roda (m)
 
@@ -30,3 +30,18 @@ def test_inverse_kebalikan_forward():
     vl, vr = inverse(0.4, 0.8, L)
     v, w = forward(vl, vr, L)
     assert (v, w) == (pytest.approx(0.4), pytest.approx(0.8))
+
+def test_saturate_dalam_batas():
+    assert saturate(0.5, -1.0, 1.0) == 0.5
+
+
+def test_saturate_melebihi_batas_maksimum():
+    assert saturate(2.0, -1.0, 1.0) == 1.0
+
+
+def test_saturate_di_bawah_batas_minimum():
+    assert saturate(-2.0, -1.0, 1.0) == -1.0
+
+
+def test_saturate_nilai_nol():
+    assert saturate(0.0, -1.0, 1.0) == 0.0
