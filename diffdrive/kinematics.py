@@ -34,3 +34,23 @@ def saturate(
 
     k = v_max / peak
     return v_left * k, v_right * k
+
+
+def odometry_from_ticks(
+    ticks_l: int,
+    ticks_r: int,
+    ticks_per_rev: int,
+    wheel_radius: float,
+    wheel_base: float,
+) -> tuple[float, float]:
+    """Hitung perpindahan linier ds (m) dan perubahan sudut dtheta (rad) dari tick encoder."""
+    if ticks_per_rev <= 0 or wheel_radius <= 0 or wheel_base <= 0:
+        raise ValueError("ticks_per_rev, wheel_radius, dan wheel_base harus bernilai positif")
+
+    meters_per_tick = (2.0 * math.pi * wheel_radius) / ticks_per_rev
+    d_left = ticks_l * meters_per_tick
+    d_right = ticks_r * meters_per_tick
+
+    ds = (d_right + d_left) / 2.0
+    dtheta = (d_right - d_left) / wheel_base
+    return ds, dtheta
