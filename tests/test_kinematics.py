@@ -31,17 +31,7 @@ def test_inverse_kebalikan_forward():
     v, w = forward(vl, vr, L)
     assert (v, w) == (pytest.approx(0.4), pytest.approx(0.8))
 
-def test_saturate_dalam_batas():
-    assert saturate(0.5, -1.0, 1.0) == 0.5
-
-
-def test_saturate_melebihi_batas_maksimum():
-    assert saturate(2.0, -1.0, 1.0) == 1.0
-
-
-def test_saturate_di_bawah_batas_minimum():
-    assert saturate(-2.0, -1.0, 1.0) == -1.0
-
-
-def test_saturate_nilai_nol():
-    assert saturate(0.0, -1.0, 1.0) == 0.0
+def test_saturasi_menjaga_rasio():
+    vl, vr = saturate(0.5, 1.0, 0.8)
+    assert vr == pytest.approx(0.8)
+    assert vl / vr == pytest.approx(0.5)
